@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Employee Leave Portal</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1 {
+            text-align: center;
+            color: teal;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background-color: teal;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 20px;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Employee Leave Portal</h1>
+
+        <input type="text" id="name" placeholder="Employee Name">
+
+        <select id="department">
+            <option>IT</option>
+            <option>HR</option>
+            <option>Finance</option>
+            <option>Marketing</option>
+        </select>
+
+        <select id="leave">
+            <option>Casual Leave</option>
+            <option>Medical Leave</option>
+            <option>Annual Leave</option>
+        </select>
+
+        <input type="number" id="days" placeholder="Number of Leave Days">
+
+        <button onclick="submitLeave()">
+            Submit Leave Request
+        </button>
+
+        <div id="output"></div>
+
+    </div>
+
+    <script>
+
+        function submitLeave() {
+
+            let name = document.getElementById("name").value;
+            let department = document.getElementById("department").value;
+            let leave = document.getElementById("leave").value;
+            let days = document.getElementById("days").value;
+
+            document.getElementById("output").innerHTML =
+            `
+            <h3>Leave Request Submitted</h3>
+
+            Employee: ${name} <br><br>
+
+            Department: ${department} <br><br>
+
+            Leave Type: ${leave} <br><br>
+
+            Leave Days: ${days}
+            `;
+        }
+
+    </script>
+
+</body>
+
+</html>
